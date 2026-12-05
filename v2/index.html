@@ -180,7 +180,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
 :root{--tint:#f4f2ef;--r:3mm}
 .ph{display:block;object-fit:cover;background:#cfc9c4;max-width:none}
 .band{width:100%;margin:0 0 6mm;border-radius:var(--r)}
-.b1{height:46mm}.b2{height:90mm;margin:3mm 0 7mm}.b3{height:30mm;margin:0 0 5mm}
+.b1{height:41mm}.b2{height:90mm;margin:3mm 0 7mm}.b3{height:30mm;margin:0 0 5mm}
 /* about: stat cards with data graphics */
 .facts,.facts>div,.facts>div+div{border:0}
 .facts{gap:5mm;margin:0 0 6mm}
@@ -203,10 +203,13 @@ p{margin:0 0 3.5mm;max-width:150mm}
 .wc p{margin:0}
 .credits{position:absolute;left:20mm;right:20mm;bottom:17mm;font:300 6.5pt/1.45 Alexandria,sans-serif;color:var(--soft)}
 /* services overview */
-.sbar{display:flex;gap:1mm;height:12mm;margin:0 0 5mm}
-.sbar i{display:flex;align-items:center;justify-content:center;border-radius:2mm;font:800 11pt/1 Alexandria,sans-serif;font-style:normal}
-.gl5{display:flex;flex-direction:column;gap:2.8mm;margin-bottom:4mm}
-.gr{display:grid;grid-template-columns:40mm 56mm 1fr;gap:0 6mm;height:27mm;min-height:27mm;flex:none;align-items:stretch}
+.sbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm;margin:0 0 3.5mm}
+.sbar div{border-radius:2.5mm;padding:3mm 3.2mm 3.2mm;min-height:17mm;display:flex;flex-direction:column;justify-content:space-between;gap:2.5mm}
+.sbar b{font:800 8.6pt/1.25 Alexandria,sans-serif}
+.sbar .dt{display:flex;flex-wrap:wrap;gap:1mm}
+.sbar .dt i{width:2.2mm;height:2.2mm;border-radius:50%;background:currentColor;display:block}
+.gl5{display:flex;flex-direction:column;gap:2.2mm;margin-bottom:3mm}
+.gr{display:grid;grid-template-columns:40mm 56mm 1fr;gap:0 6mm;height:26.5mm;min-height:26.5mm;flex:none;align-items:stretch}
 .gp{position:relative;height:100%;overflow:hidden;border-radius:2mm}
 .gp .ph{width:100%;height:100%;border-radius:2mm}
 .gc{position:absolute;left:0;bottom:0;font:300 8pt/1 Alexandria,sans-serif;padding:1.8mm 2.6mm;border-radius:0 2mm 0 2mm}
@@ -245,7 +248,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
  .band{margin-bottom:22px}.b1{height:50vw}.b2{height:66vw;margin:14px 0 24px}.b3{height:44vw}
  .facts>div,.facts>div+div{padding:20px}.facts b{font-size:52px}.dots{grid-template-columns:repeat(7,22px);gap:8px}.dots i{width:22px;height:22px}.seg,.track{height:14px;margin-top:20px}
  .wy,.q3{grid-template-columns:1fr;gap:16px}
- .sbar{height:44px;margin-bottom:22px}.sbar i{font-size:15px}
+ .sbar{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.sbar div:last-child{grid-column:1/-1}.sbar div{min-height:0;padding:12px 14px}.sbar b{font-size:14px}.sbar .dt i{width:9px;height:9px}
  .gl5{gap:30px}
  .gr{grid-template-columns:1fr;height:auto;gap:12px}.gp{height:46vw}.gc{font-size:13px;padding:7px 10px}.gc b{font-size:15px}
  .gt h3{font-size:21px}.gt p{font-size:16px}.gr li{font-size:15px;padding:7px 0}
@@ -280,13 +283,13 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <section class="page">
 <div class="rh"><span>Tricon Construction Co.</span><span>About us</span></div>
 <h2>About us</h2>
-<p class="lead">Tricon Construction Co. is a Saudi integrated contractor. We deliver construction, finishing, MEP, operation and maintenance under one contract, from design through to final handover.</p>
+<p class="lead">Tricon Construction Co. is an integrated Saudi contractor. We deliver construction, finishing, MEP, and operation and maintenance under a single contract, from design through final handover.</p>
 <img class="ph band b1" data-p="about" alt="">
-<p class="aboutp">Government entities and major companies work with us because we hold to quality, schedule and transparency at every stage.</p>
+<p class="aboutp">Government entities and leading companies choose Tricon because quality, schedule and transparency are held to one standard at every stage.</p>
 <div class="facts">
 <div><b>19</b><span>specialised services under one contract</span><div class="seg"><i style="flex:5;background:#4b2142"></i><i style="flex:5;background:#7b3f6e"></i><i style="flex:2;background:#b88358"></i><i style="flex:4;background:#f2b88a"></i><i style="flex:3;background:#b9adb5"></i></div></div>
-<div><b>14</b><span>government entities and companies we work with</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div><b>9</b><span>controlled stages from drawing to handover</span><div class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div><b>14</b><span>government entities and companies we serve</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div><b>9</b><span>controlled stages, from drawings to handover</span><div class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div class="stmt">
 <div><h3>Our vision</h3><p>To be a leading provider of integrated contracting, operation and maintenance solutions in the Kingdom, with the highest standards of quality and professionalism.</p></div>
@@ -301,10 +304,10 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <h2>Why Tricon?</h2>
 <img class="ph band b2" data-p="why" alt="">
 <div class="wy">
-<div class="wc"><h3>One contractor, from excavation to smart systems</h3><p>Every trade sits with one accountable team, so nothing falls between contractors.</p></div>
-<div class="wc"><h3>Engineering supervision, shop drawings and quantity take-off</h3><p>Drawings are reviewed, detailed and measured before work reaches site.</p></div>
-<div class="wc"><h3>Cost and material-waste control without compromising quality</h3><p>Materials and labour are planned tightly, so budgets hold and specifications don't slip.</p></div>
-<div class="wc"><h3>Clear progress reports, payment certificates and formal handover</h3><p>You get readable reporting throughout and a documented handover at the end.</p></div>
+<div class="wc"><h3>One contractor, from excavation to smart systems</h3><p>One accountable team owns every trade, so nothing falls between contractors.</p></div>
+<div class="wc"><h3>Engineering supervision, shop drawings and quantity take-off</h3><p>Drawings are reviewed, detailed and quantified before work reaches site.</p></div>
+<div class="wc"><h3>Cost and material-waste control without compromising quality</h3><p>Tight planning of materials and labour keeps budgets on track and specifications intact.</p></div>
+<div class="wc"><h3>Clear progress reports, payment certificates and formal handover</h3><p>Clear reporting throughout, and a fully documented handover at the end.</p></div>
 </div>
 <div class="credits" id="credits"></div>
 <div class="foot"><span>From concept to completion</span><span class="pg"></span></div>
@@ -313,7 +316,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <section class="page">
 <div class="rh"><span>Tricon Construction Co.</span><span>Our services</span></div>
 <h2>Our services</h2>
-<p class="lead">Everything your project needs from excavation to handover, carried out by specialised crews under direct engineering supervision.</p>
+<p class="lead">Every discipline your project needs, from excavation to handover, delivered by specialised crews under direct engineering supervision.</p>
 <div class="sbar" id="sbar"></div>
 <div class="gl5" id="slist"></div>
 <div class="also"><h3>Also</h3><p>Civil works, operation and maintenance, project management, and real estate services.</p></div>
@@ -334,7 +337,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <section class="page">
 <div class="rh"><span>Tricon Construction Co.</span><span>How we work</span></div>
 <h2>How we work</h2>
-<p class="lead">A clear system runs from the first drawing to client acceptance, so you always know where your project stands.</p>
+<p class="lead">A defined process runs from the first drawing to client acceptance, so you always know where your project stands.</p>
 <ol class="tl" id="steps"></ol>
 <div class="foot"><span>From concept to completion</span><span class="pg"></span></div>
 </section>
@@ -344,12 +347,12 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <section class="page">
 <div class="rh"><span>Tricon Construction Co.</span><span>Quality and safety</span></div>
 <h2>Quality and safety on our sites</h2>
-<p class="lead">Our engineers visit and follow up on every site, so problems are found while the work is open, not at handover.</p>
+<p class="lead">Our engineers inspect every site in person, so issues are caught while the work is still open, not at handover.</p>
 <img class="ph band b3" data-p="quality" alt="">
 <div class="q3">
 <div><h3>Finishing and dimension follow-up</h3><p>Finishes are checked against approved dimensions and specifications before sign-off.</p></div>
-<div><h3>On-site measuring and checking</h3><p>Measurements and inspections happen in the field, catching deviations early.</p></div>
-<div><h3>Glass facade works at height</h3><p>Facade installation at height is supervised directly, with fixing and sealing verified.</p></div>
+<div><h3>On-site measuring and checking</h3><p>Measurements and inspections are carried out in the field, so deviations are caught early.</p></div>
+<div><h3>Glass facade works at height</h3><p>Facade installation at height is directly supervised, with fixing and sealing verified.</p></div>
 </div>
 <div class="safety">
 <h3>Our safety commitment</h3>
@@ -404,14 +407,14 @@ const G=[
 ["Hangars, Steel Structures & Metalwork","We supply and erect hangars and pre-engineered steel buildings with accurate fabrication and fast installation, along with gates, railings and stairs, and supply and install Zamil products.",["Steel-frame hangars and warehouses","Sandwich panel roofing and cladding","Supply and installation of Zamil products","Gates, railings and steel stairs","Welding and structural coating","Canopies and car shades"]],
 ["Smart Home Systems","We install smart control of lighting, curtains, air conditioning and security, linked to voice assistants such as Alexa, using LifeSmart switches, sensors, cameras and hubs.",["Smart switches in premium designs","Motion, door and temperature sensors","Cameras and alarms","Voice control with Alexa","Scenes and automation","Mobile control from anywhere"]]]]
 ];
-const W=[["Drawings intake and scope review","We receive the drawings and confirm the full scope before anything is priced."],["Shop drawings in AutoCAD","Our engineers produce detailed shop drawings for approval."],["Quantity take-off and BOQ","Quantities are measured and the bill of quantities is prepared."],["Planning, schedule and workforce allocation","A programme is set and crews are assigned to each activity."],["Material and sample approvals","Materials and samples are approved before they are supplied."],["Execution and daily site supervision","Work proceeds under daily engineering supervision on site."],["Inspection requests and tests per stage","Each stage is inspected and tested before the next begins."],["Progress reports and payment certificates","You receive clear progress reports and payment certificates."],["Handover, acceptance and snag closure","Formal handover, client acceptance, and every snag closed."]];
+const W=[["Drawings intake and scope review","We receive the drawings and confirm the full scope before anything is priced."],["Shop drawings in AutoCAD","Our engineers produce detailed shop drawings for client approval."],["Quantity take-off and BOQ","Quantities are measured and the bill of quantities is prepared."],["Planning, schedule and workforce allocation","A programme is set and crews are assigned to each activity."],["Material and sample approvals","Materials and samples are approved before they are supplied."],["Execution and daily site supervision","Work proceeds under daily engineering supervision on site."],["Inspection requests and tests per stage","Each stage is inspected and tested before the next begins."],["Progress reports and payment certificates","You receive clear progress reports and payment certificates."],["Handover, acceptance and snag closure","Formal handover, client acceptance, and every snag closed."]];
 
 const $=id=>document.getElementById(id);
 const UI={scope:'Scope of work',rh:'Tricon Construction Co.',det:'Our services in detail',foot:'From concept to completion',ph:'Photography',sv:n=>n==1?' service':' services'};
 const grp=g=>`<div class="sgroup"><h3>${g[0]}</h3><p class="gb">${g[1]}</p><ul>${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`;
 const GC=[['#4b2142','#fff'],['#7b3f6e','#fff'],['#b88358','#fff'],['#f2b88a','#4b2142'],['#b9adb5','#1c181b']];
-$('sbar').innerHTML=G.map((g,i)=>`<i style="flex:${g[2].length};background:${GC[i][0]};color:${GC[i][1]}">${g[2].length}</i>`).join('');
-$('slist').innerHTML=G.map((g,i)=>`<div class="gr"><div class="gp"><img class="ph" data-p="g${i}" alt=""><span class="gc" style="background:${GC[i][0]};color:${GC[i][1]}"><b>${g[2].length}</b>${UI.sv(g[2].length)}</span></div><div class="gt" style="border-top-color:${GC[i][0]}"><h3>${g[0]}</h3><p>${g[1]}</p></div><ul style="border-top-color:${GC[i][0]}">${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`).join('');
+$('sbar').innerHTML=G.map((g,i)=>`<div style="background:${GC[i][0]};color:${GC[i][1]}"><b>${g[0]}</b><span class="dt">${g[2].map(()=>'<i></i>').join('')}</span></div>`).join('');
+$('slist').innerHTML=G.map((g,i)=>`<div class="gr"><div class="gp"><img class="ph" data-p="g${i}" alt=""></div><div class="gt" style="border-top-color:${GC[i][0]}"><h3>${g[0]}</h3><p>${g[1]}</p></div><ul style="border-top-color:${GC[i][0]}">${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`).join('');
 
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 $('steps').innerHTML=W.map((w,i)=>{const t=i/(W.length-1),c=mix([242,184,138],[75,33,66],t);const last=i==W.length-1;const bg=last?'#f2b88a':`rgb(${c})`;const fg=(last||t<.4)?'#4b2142':'#fff';return `<li><span class="nd" style="background:${bg};color:${fg}">${String(i+1).padStart(2,'0')}</span><div class="tc"><b>${w[0]}</b><span>${w[1]}</span></div></li>`}).join('');

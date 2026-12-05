@@ -180,7 +180,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
 :root{--tint:#f4f2ef;--r:3mm}
 .ph{display:block;object-fit:cover;background:#cfc9c4;max-width:none}
 .band{width:100%;margin:0 0 6mm;border-radius:var(--r)}
-.b1{height:46mm}.b2{height:90mm;margin:3mm 0 7mm}.b3{height:30mm;margin:0 0 5mm}
+.b1{height:41mm}.b2{height:90mm;margin:3mm 0 7mm}.b3{height:30mm;margin:0 0 5mm}
 /* about: stat cards with data graphics */
 .facts,.facts>div,.facts>div+div{border:0}
 .facts{gap:5mm;margin:0 0 6mm}
@@ -203,10 +203,13 @@ p{margin:0 0 3.5mm;max-width:150mm}
 .wc p{margin:0}
 .credits{position:absolute;left:20mm;right:20mm;bottom:17mm;font:300 6.5pt/1.45 Alexandria,sans-serif;color:var(--soft)}
 /* services overview */
-.sbar{display:flex;gap:1mm;height:12mm;margin:0 0 5mm}
-.sbar i{display:flex;align-items:center;justify-content:center;border-radius:2mm;font:800 11pt/1 Alexandria,sans-serif;font-style:normal}
-.gl5{display:flex;flex-direction:column;gap:2.8mm;margin-bottom:4mm}
-.gr{display:grid;grid-template-columns:40mm 56mm 1fr;gap:0 6mm;height:27mm;min-height:27mm;flex:none;align-items:stretch}
+.sbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm;margin:0 0 3.5mm}
+.sbar div{border-radius:2.5mm;padding:3mm 3.2mm 3.2mm;min-height:17mm;display:flex;flex-direction:column;justify-content:space-between;gap:2.5mm}
+.sbar b{font:800 8.6pt/1.25 Alexandria,sans-serif}
+.sbar .dt{display:flex;flex-wrap:wrap;gap:1mm}
+.sbar .dt i{width:2.2mm;height:2.2mm;border-radius:50%;background:currentColor;display:block}
+.gl5{display:flex;flex-direction:column;gap:2.2mm;margin-bottom:3mm}
+.gr{display:grid;grid-template-columns:40mm 56mm 1fr;gap:0 6mm;height:26.5mm;min-height:26.5mm;flex:none;align-items:stretch}
 .gp{position:relative;height:100%;overflow:hidden;border-radius:2mm}
 .gp .ph{width:100%;height:100%;border-radius:2mm}
 .gc{position:absolute;left:0;bottom:0;font:300 8pt/1 Alexandria,sans-serif;padding:1.8mm 2.6mm;border-radius:0 2mm 0 2mm}
@@ -245,7 +248,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
  .band{margin-bottom:22px}.b1{height:50vw}.b2{height:66vw;margin:14px 0 24px}.b3{height:44vw}
  .facts>div,.facts>div+div{padding:20px}.facts b{font-size:52px}.dots{grid-template-columns:repeat(7,22px);gap:8px}.dots i{width:22px;height:22px}.seg,.track{height:14px;margin-top:20px}
  .wy,.q3{grid-template-columns:1fr;gap:16px}
- .sbar{height:44px;margin-bottom:22px}.sbar i{font-size:15px}
+ .sbar{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.sbar div:last-child{grid-column:1/-1}.sbar div{min-height:0;padding:12px 14px}.sbar b{font-size:14px}.sbar .dt i{width:9px;height:9px}
  .gl5{gap:30px}
  .gr{grid-template-columns:1fr;height:auto;gap:12px}.gp{height:46vw}.gc{font-size:13px;padding:7px 10px}.gc b{font-size:15px}
  .gt h3{font-size:21px}.gt p{font-size:16px}.gr li{font-size:15px;padding:7px 0}
@@ -425,8 +428,8 @@ const $=id=>document.getElementById(id);
 const UI={scope:'نطاق العمل',rh:'ترايكون كونستراكشن',det:'خدماتنا بالتفصيل',foot:'من الفكرة إلى التنفيذ',ph:'الصور',sv:n=>n==2?'خدمتان':n<=10?'خدمات':'خدمة'};
 const grp=g=>`<div class="sgroup"><h3>${g[0]}</h3><p class="gb">${g[1]}</p><ul>${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`;
 const GC=[['#4b2142','#fff'],['#7b3f6e','#fff'],['#b88358','#fff'],['#f2b88a','#4b2142'],['#b9adb5','#1c181b']];
-$('sbar').innerHTML=G.map((g,i)=>`<i style="flex:${g[2].length};background:${GC[i][0]};color:${GC[i][1]}">${g[2].length}</i>`).join('');
-$('slist').innerHTML=G.map((g,i)=>`<div class="gr"><div class="gp"><img class="ph" data-p="g${i}" alt=""><span class="gc" style="background:${GC[i][0]};color:${GC[i][1]}"><b>${g[2].length}</b>${UI.sv(g[2].length)}</span></div><div class="gt" style="border-top-color:${GC[i][0]}"><h3>${g[0]}</h3><p>${g[1]}</p></div><ul style="border-top-color:${GC[i][0]}">${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`).join('');
+$('sbar').innerHTML=G.map((g,i)=>`<div style="background:${GC[i][0]};color:${GC[i][1]}"><b>${g[0]}</b><span class="dt">${g[2].map(()=>'<i></i>').join('')}</span></div>`).join('');
+$('slist').innerHTML=G.map((g,i)=>`<div class="gr"><div class="gp"><img class="ph" data-p="g${i}" alt=""></div><div class="gt" style="border-top-color:${GC[i][0]}"><h3>${g[0]}</h3><p>${g[1]}</p></div><ul style="border-top-color:${GC[i][0]}">${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`).join('');
 
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 $('steps').innerHTML=W.map((w,i)=>{const t=i/(W.length-1),c=mix([242,184,138],[75,33,66],t);const last=i==W.length-1;const bg=last?'#f2b88a':`rgb(${c})`;const fg=(last||t<.4)?'#4b2142':'#fff';return `<li><span class="nd" style="background:${bg};color:${fg}">${String(i+1).padStart(2,'0')}</span><div class="tc"><b>${w[0]}</b><span>${w[1]}</span></div></li>`}).join('');
