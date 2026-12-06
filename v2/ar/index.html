@@ -259,6 +259,49 @@ p{margin:0 0 3.5mm;max-width:150mm}
  .credits{left:20px;right:20px;bottom:56px;font-size:11px;position:static;margin-top:24px}
 }
 .facts .seg,.facts .track,.facts .dots{padding:0;border:0}
+/* ===== service detail cards ===== */
+.svc{background:var(--tint);border-radius:var(--r);border:0;border-inline-start:2mm solid var(--gc);padding:4.5mm 5.5mm;margin-bottom:3.6mm;grid-template-columns:72mm 1fr;gap:0 7mm;align-items:start}
+.page.fill .svc{flex:1;margin-bottom:3.6mm}
+.svc:last-of-type,.page.fill .svc:last-of-type{margin-bottom:0;padding-bottom:4.5mm;border-bottom:0}
+.svc .hd{display:flex;align-items:baseline;gap:3mm;margin-bottom:2mm}
+.svc .sn{font:300 20pt/1 Alexandria,sans-serif;color:var(--plum);letter-spacing:-.03em}
+.svc .tag{margin:0}
+.svc h3{font-size:15pt;line-height:1.15;margin:0 0 2mm}
+.svc p{font-size:9pt;line-height:1.4}
+.svc .r{background:#fff;border-radius:2.2mm;padding:3.4mm 4.4mm 4mm;align-self:stretch}
+.svc ul{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 4.5mm}
+.svc li{border:0;padding:0;padding-inline-start:4mm;font-size:8.6pt;line-height:1.28}
+.svc li::before{top:.9mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--gc)}
+[dir=rtl] .svc li{line-height:1.45}[dir=rtl] .svc p{line-height:1.55}
+/* safety checklist */
+.safety dl{gap:3.5mm}
+.safety dl>div{background:rgba(255,255,255,.08);border-radius:2.5mm;padding:4.2mm 5mm 4.4mm;padding-inline-start:15mm;position:relative}
+.safety dt{border-top:0;padding-top:0;margin-bottom:1.4mm}
+.safety dl>div::before{content:"";position:absolute;inset-inline-start:4.6mm;top:4.2mm;width:6.4mm;height:6.4mm;border-radius:50%;background:var(--peach)}
+.safety dl>div::after{content:"";position:absolute;inset-inline-start:6.7mm;top:5.7mm;width:1.9mm;height:3.4mm;border:solid var(--plum);border-width:0 .65mm .65mm 0;transform:rotate(40deg)}
+/* how we work phases */
+.phs{display:flex;gap:2mm;margin:0 0 4mm}
+.phs div{border-radius:2.5mm;padding:3mm 4mm;display:flex;justify-content:space-between;align-items:baseline;gap:3mm}
+.phs b{font:800 9.5pt/1.2 Alexandria,sans-serif}
+.phs span{font:300 9pt/1 Alexandria,sans-serif}
+@media screen and (max-width:820px){
+ .svc{grid-template-columns:1fr;padding:18px;margin-bottom:16px}
+ .svc .sn{font-size:30px}.svc h3{font-size:22px}.svc p{font-size:16px;margin-bottom:14px}.svc li{font-size:15px;padding-inline-start:18px}.svc li::before{top:6px;width:8px;height:8px}
+ .svc .r{padding:14px 16px}.svc ul{grid-template-columns:1fr;gap:8px}
+ .safety dl>div{padding:16px 16px 16px 58px;padding-inline-start:58px}
+ .safety dl>div::before{inset-inline-start:16px;top:16px;width:30px;height:30px}
+ .safety dl>div::after{inset-inline-start:26px;top:21px;width:9px;height:16px;border-width:0 3px 3px 0}
+ .phs{flex-direction:column;gap:6px;margin-bottom:16px}.phs div{padding:10px 14px;flex:none!important}.phs b{font-size:15px}.phs span{font-size:14px}
+}
+.b3{height:22mm;margin:0 0 4mm}
+.q3{margin-bottom:4mm;gap:4mm}.q3>div{padding:4mm 4.5mm}.q3 p{font-size:9pt;line-height:1.4}
+.safety{padding:5.5mm 7mm 6mm}.safety h3{margin-bottom:3.2mm}
+.safety dl>div{padding:3.5mm 4.5mm 3.8mm;padding-inline-start:14mm}
+.safety dl>div::before{top:3.6mm}.safety dl>div::after{top:5.1mm}
+.safety dd{font-size:9pt;line-height:1.35}
+.phs div{flex-direction:column;align-items:flex-start;gap:1.6mm;min-width:0}
+.phs span{white-space:nowrap}
+@media screen and (max-width:820px){.q3 p,.safety dd{font-size:16px;line-height:1.5}.b3{height:44vw;margin-bottom:20px}.q3>div{padding:18px}.safety{padding:22px 18px}}
 
 </style>
 </head>
@@ -338,6 +381,7 @@ p{margin:0 0 3.5mm;max-width:150mm}
 <div class="rh"><span>ترايكون كونستراكشن</span><span>منهجية العمل</span></div>
 <h2>منهجية العمل</h2>
 <p class="lead">نعمل بنظام واضح من أول مخطط حتى استلام العميل، لتعرف في كل لحظة أين وصل مشروعك.</p>
+<div class="phs" id="phs"></div>
 <ol class="tl" id="steps"></ol>
 <div class="foot"><span>من الفكرة إلى التنفيذ</span><span class="pg"></span></div>
 </section>
@@ -425,21 +469,26 @@ const W=[
 ];
 
 const $=id=>document.getElementById(id);
-const UI={scope:'نطاق العمل',rh:'ترايكون كونستراكشن',det:'خدماتنا بالتفصيل',foot:'من الفكرة إلى التنفيذ',ph:'الصور',sv:n=>n==2?'خدمتان':n<=10?'خدمات':'خدمة'};
+const UI={scope:'نطاق العمل',rh:'ترايكون كونستراكشن',det:'خدماتنا بالتفصيل',foot:'من الفكرة إلى التنفيذ',ph:'الصور',sv:n=>n==2?'خدمتان':n<=10?'خدمات':'خدمة',phases:['الإعداد والتجهيز','التنفيذ والمتابعة','التسليم والإغلاق']};
 const grp=g=>`<div class="sgroup"><h3>${g[0]}</h3><p class="gb">${g[1]}</p><ul>${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`;
 const GC=[['#4b2142','#fff'],['#7b3f6e','#fff'],['#b88358','#fff'],['#f2b88a','#4b2142'],['#b9adb5','#1c181b']];
 $('sbar').innerHTML=G.map((g,i)=>`<div style="background:${GC[i][0]};color:${GC[i][1]}"><b>${g[0]}</b><span class="dt">${g[2].map(()=>'<i></i>').join('')}</span></div>`).join('');
 $('slist').innerHTML=G.map((g,i)=>`<div class="gr"><div class="gp"><img class="ph" data-p="g${i}" alt=""></div><div class="gt" style="border-top-color:${GC[i][0]}"><h3>${g[0]}</h3><p>${g[1]}</p></div><ul style="border-top-color:${GC[i][0]}">${g[2].map(s=>`<li>${s[0]}</li>`).join('')}</ul></div>`).join('');
 
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-$('steps').innerHTML=W.map((w,i)=>{const t=i/(W.length-1),c=mix([242,184,138],[75,33,66],t);const last=i==W.length-1;const bg=last?'#f2b88a':`rgb(${c})`;const fg=(last||t<.4)?'#4b2142':'#fff';return `<li><span class="nd" style="background:${bg};color:${fg}">${String(i+1).padStart(2,'0')}</span><div class="tc"><b>${w[0]}</b><span>${w[1]}</span></div></li>`}).join('');
+const PH3=[[0,4],[4,7],[7,9]],PC=[['#f2b88a','#4b2142'],['#b88358','#fff'],['#4b2142','#fff']];
+const phOf=i=>PH3.findIndex(p=>i>=p[0]&&i<p[1]);
+const n2=n=>String(n).padStart(2,'0');
+$('phs').innerHTML=PH3.map((p,k)=>`<div style="flex:${p[1]-p[0]};background:${PC[k][0]};color:${PC[k][1]}"><b>${UI.phases[k]}</b><span class="num">${n2(p[0]+1)}–${n2(p[1])}</span></div>`).join('');
+$('steps').innerHTML=W.map((w,i)=>{const k=phOf(i),last=i==W.length-1;const bg=last?'#f2b88a':PC[k][0],fg=last?'#4b2142':PC[k][1];return `<li><span class="nd" style="background:${bg};color:${fg}">${n2(i+1)}</span><div class="tc"><b>${w[0]}</b><span>${w[1]}</span></div></li>`}).join('');
 
-const flat=[];G.forEach(g=>g[2].forEach(s=>flat.push({g:g[0],t:s[0],d:s[1],l:s[2]})));
-const svc=s=>`<article class="svc"><div class="l"><span class="tag">${s.g}</span><h3>${s.t}</h3><p>${s.d}</p></div><div class="r"><div class="slbl">${UI.scope}</div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`;
+const flat=[];G.forEach((g,gi)=>g[2].forEach(s=>flat.push({gi,g:g[0],t:s[0],d:s[1],l:s[2]})));
+const svc=(s,n)=>`<article class="svc" style="--gc:${GC[s.gi][0]}"><div class="l"><div class="hd"><span class="sn">${String(n+1).padStart(2,'0')}</span><span class="tag">${s.g}</span></div><h3>${s.t}</h3><p>${s.d}</p></div><div class="r"><div class="slbl">${UI.scope}</div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`;
 const cuts=[0,4,8,12,16,flat.length];
 let h='';
-for(let i=0;i<cuts.length-1;i++){h+=`<section class="page${(cuts[i+1]-cuts[i])<4?' fill':''}"><div class="rh"><span>${UI.rh}</span><span>${UI.det}</span></div>${flat.slice(cuts[i],cuts[i+1]).map(svc).join('')}<div class="foot"><span>${UI.foot}</span><span class="pg"></span></div></section>`}
+for(let i=0;i<cuts.length-1;i++){h+=`<section class="page${(cuts[i+1]-cuts[i])<4?' fill':''}"><div class="rh"><span>${UI.rh}</span><span>${UI.det}</span></div>${flat.slice(cuts[i],cuts[i+1]).map((s,k)=>svc(s,cuts[i]+k)).join('')}<div class="foot"><span>${UI.foot}</span><span class="pg"></span></div></section>`}
 $('svcpages').outerHTML=h;
+
 const PH={
 about:['1609867271967-a82f85c48531',1400,'Construction site with a crane','Jan Huber'],
 why:['1778074762022-c33cc42f79ae',1400,'Two construction workers reviewing plans on a tablet','alan boyce'],
